@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script async src="https://tally.so/widgets/embed.js"></script>
 </head>
 <body>
 
@@ -156,7 +157,7 @@ const CONFIG = {
   // A Formspree form's address, like 'https://formspree.io/f/abcdwxyz' (keeps this page's own form), or
   formspree: '',
   // a Tally form's link, like 'https://tally.so/r/abc123' (the button opens it).
-  tally: '',
+  tally: 'https://tally.so/r/9N18JG',
   // The demo recording in media/, like 'media/demo.mp4', and a still from it, like 'media/demo.jpg'.
   video: '',
   poster: '',
@@ -210,7 +211,14 @@ const CONFIG = {
       continue;
     }
     if (CONFIG.tally) {
+      // Tally's form opens over the page; if its script didn't load, the link opens the form on its own page.
       el.innerHTML = `<a class="join-link" href="${CONFIG.tally}">Join the beta</a>`;
+      const formId = CONFIG.tally.split('/').pop();
+      el.querySelector('a').addEventListener('click', (e) => {
+        if (!window.Tally || !window.Tally.openPopup) return;
+        e.preventDefault();
+        window.Tally.openPopup(formId, { layout: 'modal', width: 460, autoClose: 4000 });
+      });
       continue;
     }
     el.innerHTML = form(id);
