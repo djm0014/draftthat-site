@@ -5,7 +5,8 @@ https://draftthat.app. Plain HTML and CSS, nothing to build.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The waitlist page. Settings at the top of its script (`CONFIG`). |
+| `index.html` | The waitlist page (Dec 20 redesign: drafting-sheet look, the plan that draws itself, the Try it slider, How it works with three app screens). Its `CONFIG` holds the Tally form. |
+| `media/*-screen.*`, `media/sheet-e2.*` | The three app screens in How it works (JPG and WebP, 600 px wide). |
 | `privacy.html`, `support.html` | Pages the App Store asks for later. |
 | `site.css` | The look, light and dark. |
 | `media/share.png` | The picture shown when the link is texted or posted. |
@@ -26,13 +27,12 @@ https://draftthat.app. Plain HTML and CSS, nothing to build.
 
 ## Sign-ups
 
-Until a sign-up service is set, the page says "Sign-ups open soon" and keeps nothing. Then, in `index.html`'s
-`CONFIG`, set one:
+Every "Get on the list" button opens the Tally form (`CONFIG.tally` in `index.html`) over the page; if Tally's
+script can't load, the bottom button opens the form on Tally's own page. Sign-ups are kept in Tally.
 
-- `formspree: 'https://formspree.io/f/…'`: the page's own form posts the email and trade there, or
-- `tally: 'https://tally.so/r/…'`: the Join button opens the Tally form.
+## Still to add
 
-## The demo video
-
-Put the recording in `media/` (an `.mp4`, a few MB at most) and a still from it, then set `video` and `poster`
-in `CONFIG`. It plays silent, looping, in place of the drawn phone.
+- **Who built it** (in the design, left out until there's real copy): a job-site photo, two or three sentences
+  in the owner's words, name and trade.
+- **A demo video** in place of a step's screen: an `.mp4` in `media/` (a few MB), as `<video muted loop autoplay
+  playsinline poster=…>`.
